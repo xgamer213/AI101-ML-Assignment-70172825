@@ -1,6 +1,6 @@
 \documentclass[10pt,a4paper,twocolumn]{article}
 
-\usepackage[a4paper,margin=1.6cm,top=1.5cm,bottom=1.6cm,columnsep=0.6cm]{geometry}
+\usepackage[a4paper,margin=1.45cm,top=1.35cm,bottom=1.4cm,columnsep=0.55cm]{geometry}
 \usepackage{times}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -18,136 +18,140 @@
     citecolor=black
 }
 
-% Compact IEEE-like section headings
-\titleformat{\section}{\large\bfseries}{\thesection.}{0.4em}{}
-\titlespacing*{\section}{0pt}{7pt plus 2pt minus 1pt}{3pt plus 1pt}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.4em}{}
-\titlespacing*{\subsection}{0pt}{5pt plus 1pt minus 1pt}{2pt plus 1pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.35em}{}
+\titlespacing*{\section}{0pt}{5pt plus 1.5pt minus 1pt}{2pt plus 0.5pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.35em}{}
+\titlespacing*{\subsection}{0pt}{4pt plus 1pt minus 1pt}{1.5pt plus 0.5pt}
 
-\captionsetup{font=small,labelfont=bf,skip=4pt}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{2.5pt}
 
 \begin{document}
 
 \twocolumn[
 \begin{center}
-    {\footnotesize \textsc{The University of Lahore} $\bullet$ \textsc{Department of Intelligent Systems} $\bullet$ \textsc{AI-101 Introduction to Artificial Intelligence}}\\[3pt]
-    {\LARGE\bfseries Task [TaskID]: [Task Title]}\\[4pt]
-    {\normalsize Ahmed Adnan \quad|\quad Roll No. 70172825 \quad|\quad Section C}\\[2pt]
+    {\footnotesize \textsc{The University of Lahore} $\bullet$ \textsc{Department of Intelligent Systems} $\bullet$ \textsc{AI-101 Introduction to Artificial Intelligence}}\\[2pt]
+    {\LARGE\bfseries Task B1: Detecting Fraudulent Job Postings}\\[3pt]
+    {\normalsize Ahmed Adnan \quad|\quad Roll No.\ 70172825 \quad|\quad Section C}\\[1.5pt]
     {\footnotesize Repository: \url{https://github.com/xgamer213/AI101-ML-Assignment-70172825} \quad|\quad Instructor: Dr.\ Muhammad Awais, AI Architect}
 \end{center}
-\vspace{4pt}
+\vspace{3pt}
 ]
 
 \section{Introduction}
-% Context and motivation: why does this problem matter, and to whom? Summarise what you did and state your main finding in one sentence. One paragraph.
-[Your text.]
+Fraudulent online job advertisements expose applicants to identity theft and financial scams, requiring automated moderation that flags rare scams without overwhelming reviewers. We built a leak-free \texttt{ColumnTransformer} pipeline combining structured job metadata with word uni-/bi-gram TF-IDF features across four imbalance-aware classifiers on EMSCAD. On the held-out test set ($n = 2{,}682$), Linear SVM achieved the highest fraud-class F1 ($0.8710$) and PR-AUC ($0.9441$), outperforming text-only ($0.8446$ F1) and structured-only ($0.4912$ F1) ablations.
 
 \section{Problem Statement}
-% Define the task formally: input X, output y, task type, success metric, constraints. One paragraph.
-Given $\mathbf{x} \in \mathbb{R}^d$ [describe], learn $f: \mathbf{x} \mapsto y$ where $y$ [describe].
+Given a mixed-modality job record $\mathbf{x} = (\mathbf{x}_{\text{struct}}, \mathbf{x}_{\text{text}})$ with numeric/categorical metadata and free-text fields, learn a binary classifier $f: \mathbf{x} \mapsto y \in \{0, 1\}$, where $y = 1$ denotes a \textbf{fraudulent} posting ($4.84\%$) and $y = 0$ denotes a legitimate posting. Because severe class imbalance ($19.6:1$) renders accuracy deceptive, primary success metrics are **fraud-class F1** and **PR-AUC**, alongside ROC-AUC.
 
 \section{Dataset Used}
-% Name, source and link, citation and licence; how the data was collected; meaning of features and target; every cleaning step applied (with counts of removed rows).
-[Your text, with a citation to the dataset [1].]
+We use the Employment Scam Aegean Dataset (EMSCAD; Kaggle \texttt{shivamb/real-or-fake-fake-jobposting-prediction})~\cite{dataset}, containing 17,880 postings and 18 columns: five free-text fields (\texttt{title}, \texttt{company\_profile}, \texttt{description}, \texttt{requirements}, \texttt{benefits}), categorical/location fields, three binary flags (\texttt{telecommuting}, \texttt{has\_company\_logo}, \texttt{has\_questions}), identifier \texttt{job\_id} (dropped), and target \texttt{fraudulent}. We cleaned HTML tags and normalized URLs, extracted country from \texttt{location}, added five missingness indicators plus four length/word-count features (12 numeric features total, 6 categoricals), and kept all 17,880 rows.
 
 \section{Dataset Statistics}
-% Keep the table; add or remove rows to suit your data. Include at least one EDA figure.
+Missingness is highest in \texttt{salary\_range} ($83.96\%$), \texttt{department} ($64.58\%$), \texttt{required\_education} ($45.33\%$), \texttt{benefits} ($40.34\%$), and \texttt{company\_profile} ($18.50\%$). Postings without a company logo have a $15.93\%$ fraud rate vs.\ $1.99\%$ with a logo; part-time roles ($9.28\%$) and missing employment type ($6.94\%$) also show elevated fraud (Fig.~\ref{fig:eda}). Fraudulent postings are shorter (mean $282.33$ vs.\ $379.50$ words). Table~\ref{tab:stats} lists dataset statistics.
+
 \begin{table}[h!]
 \centering
-\caption{Dataset statistics.}
+\caption{EMSCAD dataset and split statistics.}
 \label{tab:stats}
-\small
+\footnotesize
 \begin{tabular}{@{}lr@{}}
 \toprule
 \textbf{Property} & \textbf{Value} \\
 \midrule
-Samples (after cleaning) & [ ] \\
-Features (numeric / categorical / text) & [ / / ] \\
-Target: classes or range & [ ] \\
-Class distribution / target mean$\pm$sd & [ ] \\
-Missing values (\%) & [ ] \\
-Train / validation / test & [ / / ] \\
+Samples (after cleaning) & 17,880 (0 removed) \\
+Features (numeric+bin / cat / text) & 12 / 6 / 5 merged \\
+Target classes & Real (0) / Fraud (1) \\
+Class distribution & 17,014 (95.16\%) / 866 (4.84\%) \\
+Word count mean (Real / Fraud) & 379.50 / 282.33 words \\
+TF-IDF vocabulary cap & 20,000 (1--2 grams, min\_df=3) \\
+Train / validation / test (70/15/15) & 12,516 / 2,682 / 2,682 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[h!]
 \centering
-% \includegraphics[width=\linewidth]{../../figures/fig1_eda.png}
-\fbox{\parbox{0.9\linewidth}{\centering\vspace{1.2cm}Replace with EDA figure\vspace{1.2cm}}}
-\caption{[EDA figure caption.]}
+\includegraphics[width=\linewidth]{../../figures/fig1_eda_b1.png}
+\caption{EMSCAD class balance, fraud rates by logo and employment type, and word-count distribution.}
 \label{fig:eda}
 \end{figure}
 
 \section{Methodology}
 \subsection{Learning Setting}
-% Supervised classification / regression / seq2seq. Models compared and why each was chosen. Feature pipeline in 1-2 sentences.
-[Your text.]
+We compare four imbalance-aware classifiers: Logistic Regression (\texttt{class\_weight='balanced'}), Linear SVM (\texttt{LinearSVC}, \texttt{balanced}), Complement Naive Bayes (\texttt{ComplementNB}, using \texttt{MinMaxScaler} for non-negativity), and LightGBM (\texttt{balanced}). Numeric features use median imputation and scaling, top-15 categories per field use one-hot encoding, and concatenated text uses sublinear TF-IDF (20k uni-/bi-grams) inside a \texttt{ColumnTransformer}.
 
 \subsection{Data Split Approach}
-% Ratios, stratification, k-fold CV for tuning, random seed, how leakage was prevented.
-[Your text.]
+We applied a stratified 70/15/15 split (\texttt{random\_state=42}), preserving $4.84$--$4.85\%$ fraud across train ($12{,}516$, $606$ fraud), validation ($2{,}682$, $130$ fraud), and test ($2{,}682$, $130$ fraud). All preprocessors were fitted strictly on $X_{\text{train}}$; hyperparameters and fraud-F1 decision thresholds were selected on the validation set, and the test set was evaluated once.
 
 \subsection{Parameter Settings}
-% One row per model: hyperparameters searched and values chosen.
+Table~\ref{tab:params} shows the hyperparameter grids, validation-selected models, and validation F1 thresholds.
+
 \begin{table}[h!]
 \centering
-\caption{Hyperparameter settings.}
+\caption{Hyperparameters and validation-selected thresholds.}
 \label{tab:params}
-\footnotesize
-\begin{tabular}{@{}lll@{}}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
 \toprule
-\textbf{Model} & \textbf{Search space} & \textbf{Selected} \\
+\textbf{Model} & \textbf{Search space} & \textbf{Selected} & \textbf{Val $t$} \\
 \midrule
-{}[Model 1] & [ ] & [ ] \\
-{}[Model 2] & [ ] & [ ] \\
-{}[Model 3] & [ ] & [ ] \\
+LogReg & $C \in \{0.3, 1, 3, 10\}$ & $C=10.0$ & 0.6849 \\
+Linear SVM & $C \in \{0.1, 0.5, 1, 2\}$ & $C=0.5$ & 0.1833 \\
+Comp.\ NB & $\alpha \in \{0.1, 0.5, 1.0\}$ & $\alpha=0.1$ & 0.9903 \\
+LightGBM & $\text{lr} \in \{0.05, 0.1\}, L=31$ & $\text{lr}=0.1, L=31$ & 0.3589 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Results and Analysis}
 \subsection{Results}
-% Every number must come from your notebook. Report all models on the same test set.
+Table~\ref{tab:results} reports test-set performance across all four models and the mandatory ablation on Linear SVM ($C=0.5$). Fig.~\ref{fig:results} shows test precision--recall curves and Linear SVM's confusion matrix ($\text{TN}=2542$, $\text{FP}=10$, $\text{FN}=22$, $\text{TP}=108$).
+
 \begin{table}[h!]
 \centering
-\caption{Test-set results. Best value in bold.}
+\caption{Test-set comparison and ablation ($n=2{,}682$, 130 fraud). Best in bold.}
 \label{tab:results}
-\footnotesize
-\begin{tabular}{@{}lccc@{}}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-\textbf{Model} & \textbf{[Metric 1]} & \textbf{[Metric 2]} & \textbf{[Metric 3]} \\
+\textbf{Model / Ablation} & \textbf{Acc} & \textbf{Prec} & \textbf{Rec} & \textbf{F1} & \textbf{PR-AUC} & \textbf{ROC-AUC} \\
 \midrule
-{}[Baseline] & [ ] & [ ] & [ ] \\
-{}[Model 2] & [ ] & [ ] & [ ] \\
-{}[Model 3] & [ ] & [ ] & [ ] \\
+LogReg (Combined) & .9866 & .8730 & \textbf{.8462} & .8594 & .9435 & \textbf{.9921} \\
+Linear SVM (Combined) & \textbf{.9881} & \textbf{.9153} & .8308 & \textbf{.8710} & \textbf{.9441} & .9912 \\
+Complement NB & .9769 & .7742 & .7385 & .7559 & .8532 & .9834 \\
+LightGBM (Combined) & .9843 & .8492 & .8231 & .8359 & .9110 & .9896 \\
+\midrule
+SVM: Structured-only & -- & .3962 & .6462 & .4912 & .4254 & .9232 \\
+SVM: Text-only & -- & .8760 & .8154 & .8446 & .9176 & .9850 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[h!]
 \centering
-% \includegraphics[width=\linewidth]{../../figures/fig2_results.png}
-\fbox{\parbox{0.9\linewidth}{\centering\vspace{1.2cm}Replace with key result figure\vspace{1.2cm}}}
-\caption{[Key result figure caption.]}
+\includegraphics[width=\linewidth]{../../figures/fig2_results_b1.png}
+\caption{Test-set precision--recall curves (left) and confusion matrix for Linear SVM (right).}
 \label{fig:results}
 \end{figure}
 
 \subsection{Analysis}
-% Interpret numbers, ablation/comparison, error analysis with concrete examples, answers to every analysis question, limitations.
-[Your text.]
+\textbf{Why accuracy is misleading:} Because $95.16\%$ of postings are legitimate, a trivial model that always predicts ``real'' achieves $95.16\%$ accuracy with $0.0000$ fraud recall and $0.0000$ fraud F1. Fraud-class F1 and PR-AUC directly measure how well rare scams are caught without flooding moderators with false alarms.
+
+\textbf{Ablation (structured vs.\ text vs.\ combined):} Text alone substantially outperforms structured metadata ($0.8446$ vs.\ $0.4912$ F1; $0.9176$ vs.\ $0.4254$ PR-AUC) because wording captures scam pitches directly. Combining both modalities beats text-only by $+0.0264$ F1 ($0.8446 \to 0.8710$) and $+0.0265$ PR-AUC ($0.9176 \to 0.9441$), and beats structured-only by $+0.3798$ F1 and $+0.5187$ PR-AUC.
+
+\textbf{Indicative features \& false positives:} Logistic Regression weights highlight scam phrases such as \texttt{link} ($+5.39$), \texttt{accion} ($+5.34$), \texttt{money} ($+4.48$), \texttt{aptitude staffing} ($+4.43$), and \texttt{earn} ($+3.91$), while legitimate markers include \texttt{industry\_Internet} ($-3.86$), \texttt{Health Care Provider} ($-3.74$), and higher \texttt{text\_word\_count} ($-2.76$). Linear SVM produced only 10 false positives: e.g., \texttt{job\_id=9887} (\textit{Senior Process Engineer}) and \texttt{1157} (\textit{Finance Assistant}) were flagged because both lacked a company logo and company profile (a strong structured fraud signal), whereas \texttt{4746} (\textit{Front Desk}) contained an anonymized \texttt{\#URL\_...\#} token mapped to \texttt{url\_token} alongside brief boilerplate text. Limitations include static 2012--2014 EMSCAD wording and uncalibrated SVM margins.
 
 \section{Conclusion}
-% Two or three sentences: what worked, what did not, what you would try next.
-[Your text.]
+Combining structured metadata and TF-IDF n-grams with Linear SVM achieved $0.8710$ fraud F1 and $0.9441$ PR-AUC on EMSCAD, outperforming text-only ($0.8446$ F1) and structured-only ($0.4912$ F1) baselines. Missing company profiles and external-link/earnings vocabulary drive predictions but also cause occasional false positives on sparse legitimate ads. Next, fine-tuning a lightweight transformer encoder fused with structured metadata could further reduce false alarms.
 
 \section*{AI Use Disclosure}
-I used [tool name and version] for [specific purposes]. The following parts were generated or substantially assisted by AI: [notebook cells / report sections]. I verified this content by [how]. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+I used Antigravity (Gemini) for scaffolding the \texttt{ColumnTransformer} pipeline, ablation loop, and LaTeX report formatting. The following parts were generated or substantially assisted by AI: \texttt{B1\_notebook.ipynb} boilerplate code and LaTeX layout. I verified this content by executing \texttt{B1\_notebook.ipynb} top-to-bottom in Python 3.11 and checking every metric, confusion matrix, ablation score, and false-positive record against the executed outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
 
 \begin{thebibliography}{9}
-\bibitem{dataset} [Dataset authors], ``[Dataset title],'' [Repository], [year]. [URL]
+\bibitem{dataset} S.\ Vidros, C.\ Kolias, G.\ Kambourakis, and L.\ Akoglu, ``Automatic detection of online recruitment frauds: Characteristics, methods, and a public dataset,'' \textit{Future Internet}, vol.\ 9, no.\ 1, p.\ 6, 2017.
 \bibitem{sklearn} F.\ Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{JMLR}, vol.\ 12, pp.\ 2825--2830, 2011.
 \end{thebibliography}
 
