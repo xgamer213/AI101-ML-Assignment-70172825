@@ -9,6 +9,7 @@ data/Images/
 data/Flicker8k_Dataset/
 */data/*.csv
 */data/*.zip
+*/data/*.txt
 */data/*.jpg
 */data/*.png
 */data/Images/
