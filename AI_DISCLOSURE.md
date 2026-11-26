@@ -18,4 +18,4 @@ I used Antigravity (Gemini) for scaffolding the `ColumnTransformer` pipeline, ab
 
 ## Task C3 — Image Captioning
 
-*(To be finalised after `C3_notebook.ipynb` is executed on Kaggle/Colab and verified.)*
+I used Antigravity (Gemini) for scaffolding the PyTorch CNN feature-caching pipeline, Merge-LSTM decoders, beam-search evaluation, and LaTeX report layout. The following parts were generated or substantially assisted by AI: `C3_notebook.ipynb` boilerplate code and LaTeX report layout. I verified this content by executing `C3_notebook.ipynb` top-to-bottom in Python 3.11 and checking every BLEU score, loss curve, vocabulary count, and sample caption against the executed outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
