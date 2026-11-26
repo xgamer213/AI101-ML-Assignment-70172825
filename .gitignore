@@ -21,6 +21,8 @@ data/Flicker8k_Dataset/
 *.joblib
 *.npy
 *.npz
+checkpoints/
+*/checkpoints/
 
 # Keep data README files
 !**/data/README.md
