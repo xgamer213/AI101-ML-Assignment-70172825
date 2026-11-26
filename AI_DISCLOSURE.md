@@ -12,7 +12,7 @@ I used Antigravity (Gemini) for scaffolding the repository structure, writing bo
 
 ## Task B1 — Detecting Fraudulent Job Postings
 
-*(To be finalised after `B1_notebook.ipynb` is executed and verified.)*
+I used Antigravity (Gemini) for scaffolding the `ColumnTransformer` pipeline, ablation loop, and LaTeX report formatting. The following parts were generated or substantially assisted by AI: `B1_notebook.ipynb` boilerplate code and LaTeX report layout. I verified this content by executing `B1_notebook.ipynb` top-to-bottom in Python 3.11 and checking every metric, confusion matrix, ablation score, and false-positive record against the executed outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
 
 ---
 
