@@ -1,0 +1,154 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage[a4paper,margin=1.6cm,top=1.5cm,bottom=1.6cm,columnsep=0.6cm]{geometry}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue!60!black,
+    citecolor=black
+}
+
+% Compact IEEE-like section headings
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{5pt plus 1pt minus 1pt}{2pt plus 1pt}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\begin{document}
+
+\twocolumn[
+\begin{center}
+    {\footnotesize \textsc{The University of Lahore} $\bullet$ \textsc{Department of Intelligent Systems} $\bullet$ \textsc{AI-101 Introduction to Artificial Intelligence}}\\[3pt]
+    {\LARGE\bfseries Task [TaskID]: [Task Title]}\\[4pt]
+    {\normalsize Ahmed Adnan \quad|\quad Roll No. 70172825 \quad|\quad Section C}\\[2pt]
+    {\footnotesize Repository: \url{https://github.com/xgamer213/AI101-ML-Assignment-70172825} \quad|\quad Instructor: Dr.\ Muhammad Awais, AI Architect}
+\end{center}
+\vspace{4pt}
+]
+
+\section{Introduction}
+% Context and motivation: why does this problem matter, and to whom? Summarise what you did and state your main finding in one sentence. One paragraph.
+[Your text.]
+
+\section{Problem Statement}
+% Define the task formally: input X, output y, task type, success metric, constraints. One paragraph.
+Given $\mathbf{x} \in \mathbb{R}^d$ [describe], learn $f: \mathbf{x} \mapsto y$ where $y$ [describe].
+
+\section{Dataset Used}
+% Name, source and link, citation and licence; how the data was collected; meaning of features and target; every cleaning step applied (with counts of removed rows).
+[Your text, with a citation to the dataset [1].]
+
+\section{Dataset Statistics}
+% Keep the table; add or remove rows to suit your data. Include at least one EDA figure.
+\begin{table}[h!]
+\centering
+\caption{Dataset statistics.}
+\label{tab:stats}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Samples (after cleaning) & [ ] \\
+Features (numeric / categorical / text) & [ / / ] \\
+Target: classes or range & [ ] \\
+Class distribution / target mean$\pm$sd & [ ] \\
+Missing values (\%) & [ ] \\
+Train / validation / test & [ / / ] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+% \includegraphics[width=\linewidth]{../../figures/fig1_eda.png}
+\fbox{\parbox{0.9\linewidth}{\centering\vspace{1.2cm}Replace with EDA figure\vspace{1.2cm}}}
+\caption{[EDA figure caption.]}
+\label{fig:eda}
+\end{figure}
+
+\section{Methodology}
+\subsection{Learning Setting}
+% Supervised classification / regression / seq2seq. Models compared and why each was chosen. Feature pipeline in 1-2 sentences.
+[Your text.]
+
+\subsection{Data Split Approach}
+% Ratios, stratification, k-fold CV for tuning, random seed, how leakage was prevented.
+[Your text.]
+
+\subsection{Parameter Settings}
+% One row per model: hyperparameters searched and values chosen.
+\begin{table}[h!]
+\centering
+\caption{Hyperparameter settings.}
+\label{tab:params}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Model} & \textbf{Search space} & \textbf{Selected} \\
+\midrule
+{}[Model 1] & [ ] & [ ] \\
+{}[Model 2] & [ ] & [ ] \\
+{}[Model 3] & [ ] & [ ] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+% Every number must come from your notebook. Report all models on the same test set.
+\begin{table}[h!]
+\centering
+\caption{Test-set results. Best value in bold.}
+\label{tab:results}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Model} & \textbf{[Metric 1]} & \textbf{[Metric 2]} & \textbf{[Metric 3]} \\
+\midrule
+{}[Baseline] & [ ] & [ ] & [ ] \\
+{}[Model 2] & [ ] & [ ] & [ ] \\
+{}[Model 3] & [ ] & [ ] & [ ] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+% \includegraphics[width=\linewidth]{../../figures/fig2_results.png}
+\fbox{\parbox{0.9\linewidth}{\centering\vspace{1.2cm}Replace with key result figure\vspace{1.2cm}}}
+\caption{[Key result figure caption.]}
+\label{fig:results}
+\end{figure}
+
+\subsection{Analysis}
+% Interpret numbers, ablation/comparison, error analysis with concrete examples, answers to every analysis question, limitations.
+[Your text.]
+
+\section{Conclusion}
+% Two or three sentences: what worked, what did not, what you would try next.
+[Your text.]
+
+\section*{AI Use Disclosure}
+I used [tool name and version] for [specific purposes]. The following parts were generated or substantially assisted by AI: [notebook cells / report sections]. I verified this content by [how]. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+\begin{thebibliography}{9}
+\bibitem{dataset} [Dataset authors], ``[Dataset title],'' [Repository], [year]. [URL]
+\bibitem{sklearn} F.\ Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{JMLR}, vol.\ 12, pp.\ 2825--2830, 2011.
+\end{thebibliography}
+
+\end{document}
