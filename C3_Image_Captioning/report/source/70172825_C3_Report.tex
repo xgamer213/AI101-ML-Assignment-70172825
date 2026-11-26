@@ -1,6 +1,6 @@
 \documentclass[10pt,a4paper,twocolumn]{article}
 
-\usepackage[a4paper,margin=1.6cm,top=1.5cm,bottom=1.6cm,columnsep=0.6cm]{geometry}
+\usepackage[a4paper,margin=1.45cm,top=1.35cm,bottom=1.4cm,columnsep=0.55cm]{geometry}
 \usepackage{times}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -18,137 +18,147 @@
     citecolor=black
 }
 
-% Compact IEEE-like section headings
-\titleformat{\section}{\large\bfseries}{\thesection.}{0.4em}{}
-\titlespacing*{\section}{0pt}{7pt plus 2pt minus 1pt}{3pt plus 1pt}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.4em}{}
-\titlespacing*{\subsection}{0pt}{5pt plus 1pt minus 1pt}{2pt plus 1pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.35em}{}
+\titlespacing*{\section}{0pt}{5pt plus 1.5pt minus 1pt}{2pt plus 0.5pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.35em}{}
+\titlespacing*{\subsection}{0pt}{4pt plus 1pt minus 1pt}{1.5pt plus 0.5pt}
 
-\captionsetup{font=small,labelfont=bf,skip=4pt}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{2.5pt}
 
 \begin{document}
 
 \twocolumn[
 \begin{center}
-    {\footnotesize \textsc{The University of Lahore} $\bullet$ \textsc{Department of Intelligent Systems} $\bullet$ \textsc{AI-101 Introduction to Artificial Intelligence}}\\[3pt]
-    {\LARGE\bfseries Task [TaskID]: [Task Title]}\\[4pt]
-    {\normalsize Ahmed Adnan \quad|\quad Roll No. 70172825 \quad|\quad Section C}\\[2pt]
+    {\footnotesize \textsc{The University of Lahore} $\bullet$ \textsc{Department of Intelligent Systems} $\bullet$ \textsc{AI-101 Introduction to Artificial Intelligence}}\\[2pt]
+    {\LARGE\bfseries Task C3: Image Captioning with a CNN Encoder and an LSTM Decoder}\\[3pt]
+    {\normalsize Ahmed Adnan \quad|\quad Roll No.\ 70172825 \quad|\quad Section C}\\[1.5pt]
     {\footnotesize Repository: \url{https://github.com/xgamer213/AI101-ML-Assignment-70172825} \quad|\quad Instructor: Dr.\ Muhammad Awais, AI Architect}
 \end{center}
-\vspace{4pt}
+\vspace{3pt}
 ]
 
 \section{Introduction}
-% Context and motivation: why does this problem matter, and to whom? Summarise what you did and state your main finding in one sentence. One paragraph.
-[Your text.]
+Automatic image captioning translates visual scenes into grammatical descriptions, assisting accessibility tools and image retrieval. We implemented an image-level split of Flickr8k, cached frozen ImageNet-pretrained features from \textbf{ResNet-50} and \textbf{EfficientNet-B0}, and trained two \textbf{Merge-LSTM} decoders with greedy and beam-search decoding ($k=3, 5$). EfficientNet-B0 Merge-LSTM with beam search ($k=5$) achieved the strongest test scores (BLEU-1 $=0.6288$, BLEU-4 $=0.2215$), beating greedy decoding ($0.1761$ BLEU-4) while slightly narrowing lexical diversity.
 
 \section{Problem Statement}
-% Define the task formally: input X, output y, task type, success metric, constraints. One paragraph.
-Given $\mathbf{x} \in \mathbb{R}^d$ [describe], learn $f: \mathbf{x} \mapsto y$ where $y$ [describe].
+Given an RGB image $I$, learn an encoder--decoder generator $f: I \mapsto \mathbf{y} = (y_1, \dots, y_T)$ producing a token sequence over vocabulary $V$. Success is measured via **corpus BLEU-1 through BLEU-4** against five human references per test image, alongside generated vocabulary size (distinct words) and qualitative accuracy under noisy/rare scene attributes.
 
 \section{Dataset Used}
-% Name, source and link, citation and licence; how the data was collected; meaning of features and target; every cleaning step applied (with counts of removed rows).
-[Your text, with a citation to the dataset [1].]
+We use **Flickr8k** (Kaggle \texttt{adityajn105/flickr8k})~\cite{dataset}, containing 8,091 images with 5 captions each (40,455 captions total). Captions were lowercased, stripped of non-alphanumeric punctuation, and bracketed with \texttt{<start>} and \texttt{<end>} tokens; sequences were capped at \texttt{MAX\_LEN=24} (99th percentile training length $+ 2$). No images were dropped.
 
 \section{Dataset Statistics}
-% Keep the table; add or remove rows to suit your data. Include at least one EDA figure.
+Table~\ref{tab:stats} and Fig.~\ref{fig:eda} summarize caption lengths, training vocabulary (`min\_freq=5` fitted strictly on the 6,000-image train split), and test OOV rate ($3.03\%$).
+
 \begin{table}[h!]
 \centering
-\caption{Dataset statistics.}
+\caption{Flickr8k dataset, vocabulary, and split statistics.}
 \label{tab:stats}
-\small
+\footnotesize
 \begin{tabular}{@{}lr@{}}
 \toprule
 \textbf{Property} & \textbf{Value} \\
 \midrule
-Samples (after cleaning) & [ ] \\
-Features (numeric / categorical / text) & [ / / ] \\
-Target: classes or range & [ ] \\
-Class distribution / target mean$\pm$sd & [ ] \\
-Missing values (\%) & [ ] \\
-Train / validation / test & [ / / ] \\
+Images / total captions & 8,091 / 40,455 \\
+Train / val / test (by image) & 6,000 / 1,000 / 1,091 \\
+Caption length (mean / med / 95th / max) & 10.82 / 10.0 / 18.0 / 37 \\
+Train vocab raw / filtered ($\ge 5$ + 4 spec.) & 7,469 / 2,557 \\
+Test OOV token rate & 3.03\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[h!]
 \centering
-% \includegraphics[width=\linewidth]{../../figures/fig1_eda.png}
-\fbox{\parbox{0.9\linewidth}{\centering\vspace{1.2cm}Replace with EDA figure\vspace{1.2cm}}}
-\caption{[EDA figure caption.]}
+\includegraphics[width=\linewidth]{../../figures/fig1_eda_c3.png}
+\caption{Flickr8k caption token-length distribution and top 15 training words.}
 \label{fig:eda}
 \end{figure}
 
 \section{Methodology}
 \subsection{Learning Setting}
-% Supervised classification / regression / seq2seq. Models compared and why each was chosen. Feature pipeline in 1-2 sentences.
-[Your text.]
+We compare two frozen ImageNet CNN backbones paired with identical **Merge-LSTM** decoders~\cite{tanti}: (1) **ResNet-50** (`2048`-D pooled vector) and (2) **EfficientNet-B0** (`1280`-D pooled vector). Each image feature is linearly projected to $256$-D, concatenated at every step with a $256$-D LSTM hidden state over $256$-D word embeddings, and passed through a $256$-D ReLU MLP to softmax over $2{,}557$ tokens.
 
 \subsection{Data Split Approach}
-% Ratios, stratification, k-fold CV for tuning, random seed, how leakage was prevented.
-[Your text.]
+Images were split once by image ID (`random\_state=42`) into 6,000 train (30,000 captions), 1,000 validation (5,000), and 1,091 test (5,455) with asserted zero image overlap. Vocabulary was built strictly from training captions, and models trained locally on Windows~10 (Intel Core i5-6200U CPU, 4 threads, PyTorch 2.15.0+cpu). Feature caching took 2,293.3s (ResNet-50) and 823.0s (EfficientNet-B0).
 
 \subsection{Parameter Settings}
-% One row per model: hyperparameters searched and values chosen.
+Table~\ref{tab:params} summarizes decoder hyperparameters and measured CPU training times.
+
 \begin{table}[h!]
 \centering
-\caption{Hyperparameter settings.}
+\caption{Hyperparameters and hardware/training summary.}
 \label{tab:params}
-\footnotesize
+\scriptsize
 \begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Model} & \textbf{Search space} & \textbf{Selected} \\
+\textbf{Component} & \textbf{Setting} & \textbf{Notes / Time} \\
 \midrule
-{}[Model 1] & [ ] & [ ] \\
-{}[Model 2] & [ ] & [ ] \\
-{}[Model 3] & [ ] & [ ] \\
+Decoder & Embed=256, Hidden=256, Drop=0.4 & Merge-LSTM \\
+Optimiser & AdamW ($\text{lr}=10^{-3}, \text{wd}=10^{-4}$) & ReduceLROnPlateau \\
+Schedule & Batch=128, Epochs=12, Patience=3 & Grad clip = 5.0 \\
+ResNet-50 Merge & Best Val Loss = 2.6797 (ep.\ 10) & 38.09 min (12 ep) \\
+EffNet-B0 Merge & Best Val Loss = 2.7083 (ep.\ 12) & 38.12 min (12 ep) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Results and Analysis}
 \subsection{Results}
-% Every number must come from your notebook. Report all models on the same test set.
+Table~\ref{tab:results} reports corpus BLEU-1..4, distinct generated words, and average caption length across all 1,091 test images. Fig.~\ref{fig:loss} plots loss curves and Fig.~\ref{fig:examples} shows three good and three poor test examples.
+
 \begin{table}[h!]
 \centering
-\caption{Test-set results. Best value in bold.}
+\caption{Test-set corpus BLEU-1..4 and diversity ($n=1{,}091$ images). Best in bold.}
 \label{tab:results}
-\footnotesize
-\begin{tabular}{@{}lccc@{}}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llcccccc@{}}
 \toprule
-\textbf{Model} & \textbf{[Metric 1]} & \textbf{[Metric 2]} & \textbf{[Metric 3]} \\
+\textbf{Model} & \textbf{Decode} & \textbf{B-1} & \textbf{B-2} & \textbf{B-3} & \textbf{B-4} & \textbf{Uniq.} & \textbf{Len} \\
 \midrule
-{}[Baseline] & [ ] & [ ] & [ ] \\
-{}[Model 2] & [ ] & [ ] & [ ] \\
-{}[Model 3] & [ ] & [ ] & [ ] \\
+ResNet-50 & Greedy & .5645 & .3879 & .2572 & .1695 & 276 & 11.29 \\
+ResNet-50 & Beam $k=3$ & .6137 & .4334 & .3002 & .2062 & 273 & 10.59 \\
+ResNet-50 & Beam $k=5$ & .6226 & .4445 & .3132 & .2184 & 268 & 10.20 \\
+\midrule
+EffNet-B0 & Greedy & .5938 & .4075 & .2693 & .1761 & \textbf{303} & 10.76 \\
+EffNet-B0 & Beam $k=3$ & .6189 & .4364 & .3046 & .2115 & 290 & 10.50 \\
+EffNet-B0 & Beam $k=5$ & \textbf{.6288} & \textbf{.4476} & \textbf{.3162} & \textbf{.2215} & 287 & 10.19 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[h!]
 \centering
-% \includegraphics[width=\linewidth]{../../figures/fig2_results.png}
-\fbox{\parbox{0.9\linewidth}{\centering\vspace{1.2cm}Replace with key result figure\vspace{1.2cm}}}
-\caption{[Key result figure caption.]}
-\label{fig:results}
+\includegraphics[width=\linewidth]{../../figures/fig2_loss_c3.png}
+\caption{Training and validation cross-entropy loss curves (12 epochs).}
+\label{fig:loss}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{../../figures/fig3_examples_c3.png}
+\caption{Three strong (top) and three poor (bottom) test predictions (Beam $k=3$).}
+\label{fig:examples}
 \end{figure}
 
 \subsection{Analysis}
-% Interpret numbers, ablation/comparison, error analysis with concrete examples, answers to every analysis question, limitations.
-[Your text.]
+\textbf{Does beam search improve BLEU and make captions more generic?} Yes. Moving from Greedy $\to$ Beam $k=3$ $\to$ Beam $k=5$ improves BLEU-4 monotonically for ResNet-50 ($0.1695 \to 0.2062 \to 0.2184$) and EfficientNet-B0 ($0.1761 \to 0.2115 \to 0.2215$), while reducing distinct words ($276 \to 268$ and $303 \to 287$) and shortening captions ($11.29 \to 10.20$ and $10.76 \to 10.19$), showing beam search favors high-probability templates.
+
+\textbf{Safe, repetitive captions \& distinct words:} Across all 1,091 test captions, models use only 268--303 of 2,557 vocabulary words ($\sim 10.5$--$11.8\%$). Cross-entropy training rewards frequent safe phrases (e.g., ResNet-50 literally outputs \textit{``a dog is running through the grass''} on \texttt{2886411666}).
+
+\textbf{Common errors (Fig.~\ref{fig:examples}):} Good examples capture clear outdoor dog/snow scenes (\texttt{2335619125}: \textit{``a black dog is running through the snow''}). Poor cases expose counting errors (two girls predicted as \textit{``a woman...''} on \texttt{3319058642}), gender/attribute hallucination (\textit{``sunglasses''}; \textit{``a young girl in a pink dress''} on drag queens \texttt{3638783842}), and repetition loops (\texttt{3183883750}: \textit{``...and a black shirt and a black shirt...''}) when global pooled features lose spatial detail.
 
 \section{Conclusion}
-% Two or three sentences: what worked, what did not, what you would try next.
-[Your text.]
+EfficientNet-B0 Merge-LSTM with beam search ($k=5$) reached $0.6288$ BLEU-1 and $0.2215$ BLEU-4, slightly outperforming ResNet-50 ($0.2184$ BLEU-4) at $2.8\times$ faster extraction. Beam search boosted n-gram precision at the cost of shorter, safer captions using $<12\%$ of the vocabulary. Adding spatial attention over $7\times7$ feature maps and length/coverage penalties would reduce repetition and counting errors.
 
 \section*{AI Use Disclosure}
-I used [tool name and version] for [specific purposes]. The following parts were generated or substantially assisted by AI: [notebook cells / report sections]. I verified this content by [how]. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+I used Antigravity (Gemini) for scaffolding the PyTorch CNN feature-caching pipeline, Merge-LSTM decoders, beam-search evaluation, and report layout. The following parts were generated or substantially assisted by AI: \texttt{C3\_notebook.ipynb} boilerplate code and report layout. I verified this content by executing \texttt{C3\_notebook.ipynb} top-to-bottom in Python 3.11 and checking every BLEU score, loss curve, vocabulary count, and sample caption against the executed outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
 
 \begin{thebibliography}{9}
-\bibitem{dataset} [Dataset authors], ``[Dataset title],'' [Repository], [year]. [URL]
-\bibitem{sklearn} F.\ Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{JMLR}, vol.\ 12, pp.\ 2825--2830, 2011.
+\bibitem{dataset} M.\ Hodosh, P.\ Young, and J.\ Hockenmaier, ``Framing image description as a ranking task: Data, models and evaluation metrics,'' \textit{JAIR}, vol.\ 47, pp.\ 853--899, 2013.
+\bibitem{tanti} M.\ Tanti, A.\ Gatt, and K.\ P.\ Camilleri, ``Where to put the image in an image caption generator,'' \textit{Nat.\ Lang.\ Eng.}, vol.\ 24, no.\ 3, pp.\ 467--489, 2018.
 \end{thebibliography}
 
 \end{document}
