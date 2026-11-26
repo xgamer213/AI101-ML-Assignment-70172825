@@ -1,0 +1,44 @@
+# Datasets and large model artifacts (> 50 MB)
+data/*.csv
+data/*.zip
+data/*.tsv
+data/*.txt
+data/*.json
+data/*.parquet
+data/Images/
+data/Flicker8k_Dataset/
+*/data/*.csv
+*/data/*.zip
+*/data/*.jpg
+*/data/*.png
+*/data/Images/
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.keras
+*.pkl
+*.joblib
+*.npy
+*.npz
+
+# Keep data README files
+!**/data/README.md
+
+# Virtual environments & caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
