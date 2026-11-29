@@ -21,7 +21,6 @@
 | **Pool B (Numerical + Text)** | **B1** | Detecting Fraudulent Job Postings (EMSCAD) | [`B1_notebook.ipynb`](B1_Fake_Job_Postings/B1_notebook.ipynb) | [`70172825_B1_Report.pdf`](B1_Fake_Job_Postings/report/70172825_B1_Report.pdf) | **Linear SVM:** Fraud F1 `0.8710`, PR-AUC `0.9441` (vs. `0.8446` text, `0.4912` struct.) |
 | **Pool C (Seq2Seq)** | **C3** | Image Captioning with a CNN Encoder and an LSTM Decoder | [`C3_notebook.ipynb`](C3_Image_Captioning/C3_notebook.ipynb) | [`70172825_C3_Report.pdf`](C3_Image_Captioning/report/70172825_C3_Report.pdf) | **EfficientNet-B0 Merge (Beam k=5):** BLEU-1 `0.6288`, BLEU-4 `0.2215` |
 
-- **Overall Summary Report:** [`70172825_Overall_Final_Report.pdf`](70172825_Overall_Final_Report.pdf)
 - **AI Use Disclosure:** [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md)
 
 ## Repository Structure
@@ -30,7 +29,6 @@
 AI101-ML-Assignment-70172825/
 ├── README.md
 ├── AI_DISCLOSURE.md
-├── 70172825_Overall_Final_Report.pdf
 ├── requirements.txt
 ├── .gitignore
 ├── A1_Breast_Cancer/
